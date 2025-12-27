@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OFM - Relatório Semanal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #00d4ff 0%, #ff4d8f 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px auto;
+            background: white;
+            border-radius: 50%;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section h2 {
+            color: #00d4ff;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .field {
+            background: #f8f9fa;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 3px solid #00d4ff;
+        }
+        
+        .field strong {
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.95em;
+        }
+        
+        .field input, .field textarea, .field select {
+            width: 100%;
+            border: 1px solid #ddd;
+            padding: 8px;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 0.95em;
+            margin-top: 5px;
+        }
+        
+        .field textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+        
+        .hint {
+            color: #999;
+            font-size: 0.85em;
+            font-style: italic;
+            margin-top: 3px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #00d4ff15 0%, #ff4d8f15 100%);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-box input {
+            width: 80px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            border: 2px solid #00d4ff;
+            border-radius: 8px;
+            padding: 5px;
+        }
+        
+        .stat-box label {
+            display: block;
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 8px;
+        }
+        
+        .profile-template {
+            background: #f8f9fa;
+            border: 2px dashed #00d4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .profile-number {
+            background: #00d4ff;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .info-box strong {
+            color: #856404;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ff4d8f;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M60,100 Q60,40 100,40 Q140,40 140,100 Q140,130 120,150 L100,170 L80,150 Q60,130 60,100" 
+                          fill="url(#gradient)" opacity="0.3"/>
+                    <path d="M70,90 Q70,60 100,60 Q130,60 130,90 L130,120 Q130,140 100,140 Q70,140 70,120 Z" 
+                          fill="url(#gradient)"/>
+                    <circle cx="85" cy="85" r="8" fill="white"/>
+                    <circle cx="115" cy="85" r="8" fill="white"/>
+                    <path d="M85,110 Q100,120 115,110" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h1>RELATÓRIO SEMANAL</h1>
+            <p>OFM Agency - Scout Report</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>📅 RESUMO DA SEMANA</h2>
+                
+                <div class="field">
+                    <strong>Semana de:</strong>
+                    <input type="text" placeholder="DD/MM/AAAA a DD/MM/AAAA">
+                </div>
+                
+                <div class="field">
+                    <strong>Nome do Scout:</strong>
+                    <input type="text" placeholder="Teu nome">
+                </div>
+                
+                <div class="field">
+                    <strong>Total de perfis contactados:</strong>
+                    <input type="number" placeholder="40" style="width: 100px;"> / 40 (meta mínima)
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-box">
+                        <input type="number" placeholder="0">
+                        <label>🇧🇷 Brasil</label>
+                    </div>
+                    <div class="stat-box">
+                        <input type="number" placeholder="0">
+                        <label>🇦🇷 Argentina</label>
+                    </div>
+                    <div class="stat-box">
+                        <input type="number" placeholder="0">
+                        <label>🇪🇸 Espanha</label>
+                    </div>
+                    <div class="stat-box">
+                        <input type="number" placeholder="0">
+                        <label>🇷🇴 Romênia</label>
+                    </div>
+                </div>
+                
+                <div class="stats" style="margin-top: 20px;">
+                    <div class="stat-box">
+                        <input type="number" placeholder="0">
+                        <label>Responderam</label>
+                    </div>
+                    <div class="stat-box">
+                        <input type="number" placeholder="0">
+                        <label>Conversas</label>
+                    </div>
+                    <div class="stat-box">
+                        <input type="number" placeholder="0">
+                        <label>Interessadas</label>
+                    </div>
+                    <div class="stat-box">
+                        <input type="number" placeholder="0">
+                        <label>Fechos</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>👥 PERFIS CONTACTADOS</h2>
+                
+                <div class="info-box">
+                    <strong>⚠️ Preenche este template para CADA perfil (mínimo 40)</strong>
+                </div>
+                
+                <div class="profile-template">
+                    <div class="profile-number">PERFIL #1</div>
+                    
+                    <div class="field">
+                        <strong>Nome / Username:</strong>
+                        <input type="text" placeholder="@username">
+                    </div>
+                    
+                    <div class="field">
+                        <strong>Link Instagram:</strong>
+                        <input type="text" placeholder="instagram.com/username">
+                    </div>
+                    
+                    <div class="field">
+                        <strong>País:</strong>
+                        <select>
+                            <option>Seleciona...</option>
+                            <option>🇧🇷 Brasil</option>
+                            <option>🇦🇷 Argentina</option>
+                            <option>🇪🇸 Espanha</option>
+                            <option>🇷🇴 Romênia</option>
+                        </select>
+                    </div>
+                    
+                    <div class="field">
+                        <strong>Seguidores:</strong>
+                        <input type="text" placeholder="Ex: 8.542">
+                    </div>
+                    
+                    <div class="field">
+                        <strong>Data que seguiu:</strong>
+                        <input type="text" placeholder="DD/MM/AAAA">
+                    </div>
+                    
+                    <div class="field">
+                        <strong>Classificação:</strong>
+                        <select>
+                            <option>Seleciona...</option>
+                            <option>⭐⭐⭐ PERFEITA (10/10)</option>
+                            <option>⭐⭐ BOA (7-9/10)</option>
+                            <option>⭐ MÉDIA (5-6/10)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="field">
+                        <strong>Nicho:</strong>
+                        <input type="text" placeholder="Ex: Lifestyle, Fitness, Moda...">
+                    </div>
+                    
+                    <div class="field">
+                        <strong>Status actual:</strong>
+                        <select>
+                            <option>Seleciona...</option>
+                            <option>Dia 1 - Seguiu</option>
+                            <option>Dia 2 - Interacção</option>
+                            <option>Dia 3 - DM enviado</option>
+                            <option>Respondeu</option>
+                            <option>Conversa activa</option>
+                            <option>Interessada</option>
+                            <option>Não respondeu</option>
+                            <option>Rejeitou</option>
+                        </select>
+                    </div>
+                    
+                    <div class="field">
+                        <strong>Mensagem enviada (se já enviaste DM):</strong>
+                        <textarea placeholder="Cola aqui a mensagem que enviaste..."></textarea>
+                    </div>
+                    
+                    <div class="field">
+                        <strong>Resposta dela (se respondeu):</strong>
+                        <textarea placeholder="Resumo da resposta..."></textarea>
+                    </div>
+                    
+                    <div class="field">
+                        <strong>Notas / Observações:</strong>
+                        <textarea placeholder="Qualquer info relevante... Ex: 'Muito receptiva, alto potencial', 'Já tem OF', 'Mencionou interesse', etc."></textarea>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <strong>📋 COPIA o template acima para todos os outros perfis (Perfil #2, #3, #4... até #40+)</strong>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>📊 ANÁLISE DA SEMANA</h2>
+                
+                <div class="field">
+                    <strong>Top 5 perfis com maior potencial:</strong>
+                    <textarea placeholder="Lista os 5 melhores perfis da semana e porquê..."></textarea>
+                </div>
+                
+                <div class="field">
+                    <strong>Dificuldades encontradas:</strong>
+                    <textarea placeholder="Descreve problemas ou desafios desta semana..."></textarea>
+                </div>
+                
+                <div class="field">
+                    <strong>Seed accounts usadas:</strong>
+                    <textarea placeholder="Que perfis usaste para encontrar novos perfis através do 'Seguindo'..."></textarea>
+                </div>
+                
+                <div class="field">
+                    <strong>Observações gerais:</strong>
+                    <textarea placeholder="Qualquer outra informação relevante..."></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>📧 ENVIAR PARA:</strong> [email do gestor]<br>
+            <strong>⏰ PRAZO:</strong> Todos os domingos até 20h<br>
+            <strong>🚨 URGENTE:</strong> Se alguma demonstrar interesse FORTE, reporta IMEDIATAMENTE!</p>
+        </div>
+    </div>
+</body>
+</html>
